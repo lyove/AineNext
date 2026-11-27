@@ -42,7 +42,6 @@ return [
         'favicon' => 'images/favicon.svg',
     ],
 
-
     /*
     |--------------------------------------------------------------------------
     | Application Environment
