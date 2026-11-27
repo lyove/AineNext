@@ -42,9 +42,10 @@ The CMS application lives **directly in the repository root** (Laravel backend +
 | `database/` | Database migrations, seeders, and factories |
 | `demo-projects/` | Example project JSON used by the demo project seeder |
 | `installer/` | Laravel-native web installer (entry point `/install`) |
-| `public/` | Web root (index.php, favicon, logo) |
+| `public/` | Web root (index.php, `images/` with favicon and logo, built assets) |
 | `resources/` | `js/` — React 19 + TypeScript + Tailwind 4 admin SPA (Inertia pages); `views/` — Blade views (including swagger-ui) |
 | `routes/` | web.php, api.php, admin.php, auth.php, frontend.php, console.php |
+| `scripts/` | Developer helper scripts (localize-fonts.py for font localization) |
 | `storage/` | Logs, cache, and uploaded files |
 | `stubs/` | Code generation stubs |
 | `tests/` | Pest feature and unit tests |
@@ -52,6 +53,8 @@ The CMS application lives **directly in the repository root** (Laravel backend +
 | `composer.json` / `package.json` / `vite.config.ts` | Backend dependencies, frontend dependencies, Vite build configuration |
 | `ainenext.sql` | Database dump |
 | `api-guide.md` / `api-guide-zh-CN.md` | REST API guide (English / Chinese) |
+| `README.md` / `README-zh-CN.md` | Project README (English / Chinese) |
+| `LICENSE` | MIT license text |
 | `AGENTS.md` | Agent/AI coding conventions for this repository |
 
 The frontend starter templates (Next.js / Nuxt / Astro) live in a **separate GitHub repository** — see [Frontend Templates](#frontend-templates).
@@ -68,12 +71,12 @@ The frontend starter templates (Next.js / Nuxt / Astro) live in a **separate Git
 
 **Content Lifecycle**
 - Draft / published / unpublished states; soft deletes (trash) with restore and permanent delete.
-- **Versioning** — every entry keeps a version history with labels, diff viewing, and one-click rollback (configurable per-entry version cap).
+- **Versioning** — every entry keeps a version history with labels, snapshot preview, and one-click rollback (configurable per-entry version cap).
 - **Translations** — cross-locale linked entries, one-click translation creation, and AI translation.
 - Bulk create / update / delete, JSON import and export, entry duplication, search, and relation pickers.
 
 **Assets**
-- Central media library (grid/table views) with cropping, metadata (alt, title, caption, author, copyright), and site-wide reference tracking.
+- Central media library (grid/table views) with cropping, resizing, rotation, and metadata (alt, title, caption, description, author, copyright).
 - Classic uploads to the local disk, or **presigned direct uploads / multipart uploads** on S3-compatible storage (`ASSET_DIRECT_UPLOAD=true`).
 
 **Access Control**
@@ -148,7 +151,7 @@ php artisan migrate
 php artisan db:seed
 ```
 
-> With SQLite, `migrate` creates `database/database.sqlite` automatically (the Composer post-install script does the same). With MySQL, configure the `DB_*` variables in `.env` first.
+> With SQLite, `migrate` creates `database/database.sqlite` automatically; when you scaffold a new app with `composer create-project`, the Composer post-create-project script creates and migrates it too. With MySQL, configure the `DB_*` variables in `.env` first.
 
 The seeder creates:
 
@@ -157,12 +160,14 @@ The seeder creates:
 - All permissions, plus example collection/project templates.
 - **4 default demo projects** (21 collections / 52 entries in total):
 
-| Project | Slug | Collections | Entries | Default Locale |
-|---|---|---|---|---|
-| CMS | `cms` | 6 | 14 | en |
-| Business Directory | `directory` | 6 | 15 | en |
-| Notes | `note` | 5 | 10 | zh |
-| Link Directory | `navigation` | 4 | 13 | zh |
+| Project | Collections | Entries | Default Locale |
+|---|---|---|---|
+| CMS | 6 | 14 | en |
+| Business Directory | 6 | 15 | en |
+| Notes | 5 | 10 | zh |
+| Link Directory | 4 | 13 | zh |
+
+> Projects are identified by name and UUID, not by a slug; copy a project's UUID from its settings and send it as the `project-id` header.
 
 > ⚠️ Be sure to change the default admin password before using this in a shared/production environment.
 
@@ -221,7 +226,7 @@ Tips: save a collection or project as a **template** to reuse its structure, or 
 
 ## Headless REST API
 
-The public API lives under `/api`; every request must carry two headers:
+The public API lives under `/api`. The documentation endpoints are open; every resource request must carry two headers:
 
 **API Documentation (Swagger UI / OpenAPI)**
 
@@ -295,6 +300,16 @@ Outbound webhooks notify your services about content changes. Configure them und
 
 ---
 
+## Frontend Templates
+
+The starter templates are maintained outside this repository, in **[lyove/aine-next-project-frontend-template](https://github.com/lyove/aine-next-project-frontend-template)** — ready-made Next.js, Nuxt, and Astro front ends that consume the REST API, so you can start a site without building the API layer yourself.
+
+- Pick the template that matches your framework and follow the setup steps in that repository's own README.
+- Every template needs two values from your project: the **project UUID** (sent as the `project-id` header) and an **API token** (*Project → Settings → API Access*).
+- Keep the token on the server. If the template renders content in the browser, fetch it through server-side code (SSR, server routes, or server components) instead of shipping the token in the bundle.
+
+---
+
 ## Web Installer
 
 AineNext includes a Laravel-native web installer available at the `/install` route (source in `installer/`), so a fresh copy can be installed entirely from a browser — no command line or shell access required:
@@ -318,7 +333,7 @@ Key variables in `.env.example`:
 | `APP_URL` | `http://localhost` | Public base URL |
 | `APP_VERSION` | `1.0.0` | Version shown in the app |
 | `DB_CONNECTION` | `sqlite` | `sqlite` or `mysql` |
-| `MAX_FILE_SIZE` | `2M` | Size limit for classic uploads |
+| `MAX_FILE_SIZE` | `2M` (`.env.example`; code fallback `100M`) | Size limit for classic uploads |
 | `ASSET_DIRECT_UPLOAD` | `false` | Enable presigned direct/multipart uploads (requires an S3 disk + bucket CORS) |
 | `AWS_*` | — | AWS credentials for the `s3` disk |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` | — | AI provider keys (Settings → AI) |

@@ -21,7 +21,7 @@ AineNext 是一款开源、可自托管的无头 CMS。你可以在现代化的 
 8. [终端用户认证（Project Auth）](#终端用户认证project-auth)
 9. [AI 功能](#ai-功能)
 10. [Webhook](#webhook)
-11. [前端模板（frontend-templates）](#前端模板frontend-templates)
+11. [前端模板](#前端模板)
 12. [网页安装器](#网页安装器)
 13. [环境变量](#环境变量)
 14. [测试与代码质量](#测试与代码质量)
@@ -42,9 +42,10 @@ CMS 应用**直接位于仓库根目录**（Laravel 后端 + React/Inertia 管�
 | `database/` | 数据库迁移、种子与工厂 |
 | `demo-projects/` | 演示项目 Seeder 使用的示例项目 JSON |
 | `installer/` | Laravel 原生网页安装器（入口 `/install`） |
-| `public/` | Web 根目录（index.php、favicon、logo） |
+| `public/` | Web 根目录（index.php、`images/` 下的 favicon 与 logo、构建产物） |
 | `resources/` | `js/` —— React 19 + TypeScript + Tailwind 4 管理后台 SPA（Inertia 页面）；`views/` —— Blade 视图（含 swagger-ui） |
 | `routes/` | web.php、api.php、admin.php、auth.php、frontend.php、console.php |
+| `scripts/` | 开发辅助脚本（localize-fonts.py 用于字体本地化） |
 | `storage/` | 日志、缓存与上传文件 |
 | `stubs/` | 代码生成模板 |
 | `tests/` | Pest 功能测试与单元测试 |
@@ -52,9 +53,11 @@ CMS 应用**直接位于仓库根目录**（Laravel 后端 + React/Inertia 管�
 | `composer.json` / `package.json` / `vite.config.ts` | 后端依赖、前端依赖、Vite 构建配置 |
 | `ainenext.sql` | 数据库导出文件 |
 | `api-guide.md` / `api-guide-zh-CN.md` | REST API 指南（英文 / 中文） |
+| `README.md` / `README-zh-CN.md` | 项目说明（英文 / 中文） |
+| `LICENSE` | MIT 许可证文本 |
 | `AGENTS.md` | 本仓库的 Agent/AI 编码规范 |
 
-前端 Starter 模板（Next.js / Nuxt / Astro）已独立为**单独的 GitHub 仓库**，详见 [前端模板](#前端模板frontend-templates)。
+前端 Starter 模板（Next.js / Nuxt / Astro）已独立为**单独的 GitHub 仓库**，详见 [前端模板](#前端模板)。
 
 ---
 
@@ -68,12 +71,12 @@ CMS 应用**直接位于仓库根目录**（Laravel 后端 + React/Inertia 管�
 
 **内容生命周期**
 - 草稿 / 发布 / 取消发布状态；软删除（回收站）支持恢复与彻底删除。
-- **版本历史（Versioning）** —— 每个内容条目保留历史版本，支持标签、差异查看与一键回滚（可配置每条目版本数上限）。
+- **版本历史（Versioning）** —— 每个内容条目保留历史版本，支持标签、快照预览与一键回滚（可配置每条目版本数上限）。
 - **翻译** —— 跨语言关联条目、一键创建翻译，并支持 AI 翻译。
 - 批量新增 / 更新 / 删除，JSON 导入导出，条目复制，搜索与关联选择器。
 
 **素材库（Assets）**
-- 中央媒体库（网格/表格视图），支持裁剪、元数据（alt、标题、说明、作者、版权）以及全站引用追踪。
+- 中央媒体库（网格/表格视图），支持裁剪、缩放、旋转，以及元数据（alt、标题、说明、描述、作者、版权）。
 - 经典上传到本地磁盘，或使用 S3 兼容存储的**预签名直传 / 分片上传**（`ASSET_DIRECT_UPLOAD=true`）。
 
 **访问控制**
@@ -148,7 +151,7 @@ php artisan migrate
 php artisan db:seed
 ```
 
-> 使用 SQLite 时，`migrate` 会自动创建 `database/database.sqlite`（Composer 安装后脚本也会自动创建）。使用 MySQL 时，请先在 `.env` 中配置 `DB_*` 变量。
+> 使用 SQLite 时，`migrate` 会自动创建 `database/database.sqlite`；用 `composer create-project` 新建应用时，Composer 的 post-create-project 脚本也会创建并执行迁移。使用 MySQL 时，请先在 `.env` 中配置 `DB_*` 变量。
 
 Seeder 会创建：
 
@@ -157,12 +160,14 @@ Seeder 会创建：
 - 全部权限，以及示例集合/项目模板。
 - **4 个默认演示项目**（合计 21 个集合 / 52 条内容）：
 
-| 项目 | Slug | 集合数 | 内容数 | 默认语言 |
-|---|---|---|---|---|
-| CMS | `cms` | 6 | 14 | en |
-| Business Directory | `directory` | 6 | 15 | en |
-| 笔记 | `note` | 5 | 10 | zh |
-| 网址导航 | `navigation` | 4 | 13 | zh |
+| 项目 | 集合数 | 内容数 | 默认语言 |
+|---|---|---|---|
+| CMS | 6 | 14 | en |
+| Business Directory | 6 | 15 | en |
+| 笔记 | 5 | 10 | zh |
+| 网址导航 | 4 | 13 | zh |
+
+> 项目用名称 + UUID 标识，没有 slug 字段；从项目设置里复制 UUID，作为 `project-id` 请求头使用。
 
 > ⚠️ 在共享/生产环境使用前，请务必修改默认管理员密码。
 
@@ -213,7 +218,7 @@ php artisan queue:listen
 3. **创建集合**（如 `posts`、`products`）并**添加字段**（文本、富文本、素材、关联等）。
 4. **添加内容** —— 创建条目、保存草稿、发布、翻译。
 5. **开放 API** —— 在 *设置 → API 访问* 中开启公共 API 并创建 **API Token**。
-6. 通过 REST API（见下节）在任意前端消费内容，或使用已独立仓库中的 Starter 模板（见 [前端模板](#前端模板https://github.com/lyove/aine-next-project-frontend-template)）。
+6. 通过 REST API（见下节）在任意前端消费内容，或使用已独立仓库中的 Starter 模板（见 [前端模板](#前端模板)）。
 
 实用技巧：可将集合/项目保存为**模板**以便复用结构；也可以直接用 **Aine 助手** 通过对话创建项目/内容结构。
 
@@ -221,7 +226,7 @@ php artisan queue:listen
 
 ## 无头 REST API
 
-公共 API 位于 `/api` 下，每次请求需要携带两个头：
+公共 API 位于 `/api` 下。文档接口为开放访问；其余资源接口每次请求需要携带两个头：
 
 **接口文档（Swagger UI / OpenAPI）**
 
@@ -295,6 +300,16 @@ curl "https://cms.example.com/api/posts" \
 
 ---
 
+## 前端模板
+
+Starter 模板不放在本仓库，而是维护在独立的 **[lyove/aine-next-project-frontend-template](https://github.com/lyove/aine-next-project-frontend-template)** 仓库中 —— 提供 Next.js、Nuxt、Astro 三套现成前端，直接消费 REST API，不需要自己再写一层接口。
+
+- 按你使用的框架挑一套模板，初始化步骤看该仓库自己的 README。
+- 每套模板都需要你项目的两个值：**项目 UUID**（作为 `project-id` 请求头）和 **API Token**（*项目 → 设置 → API 访问* 中创建）。
+- Token 只能放在服务端。如果模板在浏览器里渲染内容，请走服务端取数（SSR、服务端路由或 Server Component），不要把 Token 打进前端包里。
+
+---
+
 ## 网页安装器
 
 AineNext 内置一个 Laravel 原生网页安装器，入口为 `/install` 路由（源码位于 `installer/`），全新副本可直接通过浏览器完成安装，无需命令行或 Shell 访问：
@@ -318,7 +333,7 @@ AineNext 内置一个 Laravel 原生网页安装器，入口为 `/install` 路�
 | `APP_URL` | `http://localhost` | 公开基础 URL |
 | `APP_VERSION` | `1.0.0` | 应用内展示的版本号 |
 | `DB_CONNECTION` | `sqlite` | `sqlite` 或 `mysql` |
-| `MAX_FILE_SIZE` | `2M` | 经典上传的大小上限 |
+| `MAX_FILE_SIZE` | `2M`（`.env.example` 中；代码兜底 `100M`） | 经典上传的大小上限 |
 | `ASSET_DIRECT_UPLOAD` | `false` | 开启预签名直传/分片上传（需要 S3 磁盘 + 存储桶 CORS） |
 | `AWS_*` | — | `s3` 磁盘所需的 AWS 凭证 |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` | — | AI 提供商密钥（设置 → AI） |
