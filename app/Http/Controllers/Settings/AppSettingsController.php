@@ -66,11 +66,11 @@ class AppSettingsController extends Controller
     ];
 
     /**
-     * @return array<string, array{label: string, css_family: string, href: string, provider: string}>
+     * @return array<string, array{label: string, css_family: string, preload: string}>
      */
     protected function fontOptions(): array
     {
-        /** @var array<string, array{label: string, css_family: string, href: string, provider: string}> $options */
+        /** @var array<string, array{label: string, css_family: string, preload: string}> $options */
         $options = config('app-fonts.options', []);
 
         return $options;

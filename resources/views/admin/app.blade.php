@@ -38,8 +38,7 @@
             $defaultFontKey = config('app-fonts.default', 'instrument-sans');
             $selectedFontKey = data_get($page, 'props.branding.font_family', $defaultFontKey);
             $selectedFont = $fontOptions[$selectedFontKey] ?? ($fontOptions[$defaultFontKey] ?? null);
-            $selectedFontProvider = $selectedFont['provider'] ?? null;
-            $selectedFontHref = $selectedFont['href'] ?? null;
+            $selectedFontPreload = $selectedFont['preload'] ?? null;
             $selectedFontCssFamily = $selectedFont['css_family'] ?? "'Instrument Sans'";
             $radiusOptions = config('app-radius.options', []);
             $defaultRadiusKey = config('app-radius.default', 'md');
@@ -70,16 +69,11 @@
             <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         @endif
 
-        @if($selectedFontProvider === 'bunny')
-            <link rel="preconnect" href="https://fonts.bunny.net">
-        @elseif($selectedFontProvider === 'google')
-            <link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        {{-- 字体已本地化：@font-face 全部来自 public/fonts/fonts.css --}}
+        @if($selectedFontPreload)
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset($selectedFontPreload) }}">
         @endif
-
-        @if($selectedFontHref)
-            <link href="{{ $selectedFontHref }}" rel="stylesheet" />
-        @endif
+        <link href="{{ asset('fonts/fonts.css') }}" rel="stylesheet" />
 
         @routes
         @viteReactRefresh

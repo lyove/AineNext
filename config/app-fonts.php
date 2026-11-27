@@ -3,66 +3,61 @@
 return [
     'default' => 'instrument-sans',
 
+    /*
+     * 字体全部本地化：@font-face 声明集中在 public/fonts/fonts.css，
+     * 字体文件放在 public/fonts/{font-key}/ 下，不再请求任何在线字体服务。
+     * preload 指向该字体 latin 子集的 woff2，用于首屏提前下载。
+     */
     'options' => [
         'instrument-sans' => [
             'label' => 'Instrument Sans',
             'css_family' => "'Instrument Sans'",
-            'href' => 'https://fonts.bunny.net/css?family=instrument-sans:400,500,600',
-            'provider' => 'bunny',
+            'preload' => 'fonts/instrument-sans/instrument-sans-latin-400-normal.woff2',
         ],
         'geist' => [
             'label' => 'Geist',
             'css_family' => "'Geist'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/geist/geist-latin-400-600-var.woff2',
         ],
         'inter' => [
             'label' => 'Inter',
             'css_family' => "'Inter'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/inter/inter-latin-400-600-var.woff2',
         ],
         'manrope' => [
             'label' => 'Manrope',
             'css_family' => "'Manrope'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/manrope/manrope-latin-400-600-var.woff2',
         ],
         'plus-jakarta-sans' => [
             'label' => 'Plus Jakarta Sans',
             'css_family' => "'Plus Jakarta Sans'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/plus-jakarta-sans/plus-jakarta-sans-latin-400-600-var.woff2',
         ],
         'outfit' => [
             'label' => 'Outfit',
             'css_family' => "'Outfit'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/outfit/outfit-latin-400-600-var.woff2',
         ],
         'sora' => [
             'label' => 'Sora',
             'css_family' => "'Sora'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/sora/sora-latin-400-600-var.woff2',
         ],
         'urbanist' => [
             'label' => 'Urbanist',
             'css_family' => "'Urbanist'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/urbanist/urbanist-latin-400-600-var.woff2',
         ],
         'nunito-sans' => [
             'label' => 'Nunito Sans',
             'css_family' => "'Nunito Sans'",
-            'href' => 'https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/nunito-sans/nunito-sans-latin-400-600-var.woff2',
         ],
         'ibm-plex-sans' => [
             'label' => 'IBM Plex Sans',
             'css_family' => "'IBM Plex Sans'",
-            'href' => 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap',
-            'provider' => 'google',
+            'preload' => 'fonts/ibm-plex-sans/ibm-plex-sans-latin-400-600-var.woff2',
         ],
     ],
 ];
