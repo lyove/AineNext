@@ -65,7 +65,7 @@
         @if($favicon)
             <link rel="icon" href="{{ $favicon }}">
         @else
-            <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+            <link rel="icon" href="{{ asset(config('app.branding.favicon')) }}" type="image/svg+xml">
         @endif
 
         {{-- 字体已本地化：@font-face 全部来自 public/fonts/fonts.css --}}

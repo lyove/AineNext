@@ -29,6 +29,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Default Branding Assets
+    |--------------------------------------------------------------------------
+    |
+    | Paths are relative to the public directory. They are used when no custom
+    | logo or favicon has been uploaded through the admin settings.
+    |
+    */
+
+    'branding' => [
+        'logo' => 'images/logo.svg',
+        'favicon' => 'images/favicon.svg',
+    ],
+
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
