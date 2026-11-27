@@ -86,8 +86,8 @@ class HandleInertiaRequests extends Middleware
 
         $branding = [
             'app_name' => $appSettings?->app_name ?? config('app.name'),
-            'logo_url' => $appSettings?->logo_file ? Storage::disk('public')->url($appSettings->logo_file) : '/logo.svg',
-            'favicon_url' => $appSettings?->favicon_file ? Storage::disk('public')->url($appSettings->favicon_file) : '/favicon.svg',
+            'logo_url' => $appSettings?->logo_file ? Storage::disk('public')->url($appSettings->logo_file) : '/images/logo.svg',
+            'favicon_url' => $appSettings?->favicon_file ? Storage::disk('public')->url($appSettings->favicon_file) : '/images/favicon.svg',
             'font_family' => $appSettings?->font_family ?? config('app-fonts.default', 'instrument-sans'),
             'theme_radius' => $themeRadiusKey,
             'theme_radius_css' => $radiusOptions[$themeRadiusKey]['css_value'] ?? ($radiusOptions[$defaultRadiusKey]['css_value'] ?? '0.5rem'),

@@ -109,7 +109,7 @@
 </head>
 <body>
     <div class="card">
-        <img class="logo" src="/logo.svg" alt="AineNext">
+        <img class="logo" src="/images/logo.svg" alt="AineNext">
         <h1>AineNext</h1>
         <p class="tagline">Headless CMS · 无头内容管理系统</p>
         <div class="desc">
